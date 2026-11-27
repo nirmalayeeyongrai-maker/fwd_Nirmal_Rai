@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Nirmala Rai </title>
+<meta charset="UTF-8">
+<style>
+	
+.cards{background-color:gold;
+padding:20px;
+}
+.cards {
+/*nothing here yet -*/
+/*three boxes, stacked */
+
+	
+display:grid;
+grid-template-columns:2fr 1fr 1fr 1fr 1fr;
+gap: 20px;
+
+grid-template-columns:repeat(6,1fr);
+gap:20px;
+
+}
+@media(max-width:700px)
+{
+.cards{
+grid-template-columns:1fr;
+background-color:silver
+}}
+.card{
+margin:5px;
+border:2px solid black;
+}
+.card{
+display:flex;
+flex-direction: column;
+justify-content: space-between;
+}
+
+</style>
+</head>
+<body>
+
+
+
+<div class="cards">
+	<div class="card">
+	<h3>Design</h3>
+	<p>Clean layouts</h3>
+	</div>
+	<div class="card">2</div>
+	<div class="card">3</div>
+	<div class="card">4</div>
+	<div class="card">5</div>
+  </div>
+  
+ </body>
+ </html>

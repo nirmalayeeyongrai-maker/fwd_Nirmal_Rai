@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Royal Projects of Bhutan | Preserving Heritage, Inspiring Future</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bhutan: {
+                            gold: '#D4AF37',
+                            saffron: '#E07A5F',
+                            crimson: '#8B0000',
+                            maroon: '#58111A',
+                            forest: '#1B4332',
+                            teal: '#2D6A4F',
+                            cream: '#FAF7F2',
+                            charcoal: '#1A1A1A'
+                        }
+                    },
+                    fontFamily: {
+                        cinzel: ['Cinzel', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Bhutanese Pattern Backgrounds & Elements */
+        .bg-pattern {
+            background-color: #FAF7F2;
+            background-image: radial-gradient(#D4AF37 0.75px, transparent 0.75px), radial-gradient(#8B0000 0.75px, #FAF7F2 0.75px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+            background-opacity: 0.05;
+        }
+
+        .border-bhutan-pattern {
+            border-image: linear-gradient(to right, #8B0000, #D4AF37, #1B4332, #8B0000) 1;
+        }
+
+        .hero-overlay {
+            background: linear-gradient(180deg, rgba(26, 26, 26, 0.4) 0%, rgba(26, 26, 26, 0.85) 100%);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .dark-glass-card {
+            background: rgba(26, 26, 26, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF7F2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8B0000;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+    </style>
+</head>
+<body class="bg-bhutan-cream text-bhutan-charcoal font-sans antialiased selection:bg-bhutan-gold selection:text-white">
+
+    <!-- Navigation Bar -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 py-4 px-6 md:px-12 bg-bhutan-maroon/90 text-white backdrop-blur-md shadow-lg border-b border-bhutan-gold/30">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center space-x-3 group">
+                <div class="w-10 h-10 rounded-full border-2 border-bhutan-gold flex items-center justify-center bg-bhutan-crimson text-bhutan-gold shadow-inner group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-crown text-lg"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-cinzel text-lg md:text-xl font-bold tracking-wider text-bhutan-gold">ROYAL PROJECTS</span>
+                    <span class="text-[10px] tracking-widest text-slate-300 uppercase -mt-1">Kingdom of Bhutan</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <div class="hidden md:flex items-center space-x-8 font-medium text-sm">
+                <a href="#about" class="hover:text-bhutan-gold transition-colors">Vision</a>
+                <a href="#initiatives" class="hover:text-bhutan-gold transition-colors">Initiatives</a>
+                <a href="#impact" class="hover:text-bhutan-gold transition-colors">Impact</a>
+                <a href="#gallery" class="hover:text-bhutan-gold transition-colors">Gallery</a>
+                <a href="#news" class="hover:text-bhutan-gold transition-colors">News</a>
+                <a href="#get-involved" class="px-5 py-2 rounded-full bg-bhutan-gold text-bhutan-maroon font-semibold hover:bg-yellow-400 transition-all transform hover:-translate-y-0.5 shadow-md">Get Involved</a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="menu-btn" class="md:hidden text-2xl text-bhutan-gold focus:outline-none">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-bhutan-maroon border-b border-bhutan-gold/30 p-6 flex-col space-y-4 shadow-xl">
+            <a href="#about" class="mobile-link text-white hover:text-bhutan-gold">Vision & Philosophy</a>
+            <a href="#initiatives" class="mobile-link text-white hover:text-bhutan-gold">Key Initiatives</a>
+            <a href="#impact" class="mobile-link text-white hover:text-bhutan-gold">National Impact</a>
+            <a href="#gallery" class="mobile-link text-white hover:text-bhutan-gold">Cultural Gallery</a>
+            <a href="#news" class="mobile-link text-white hover:text-bhutan-gold">Latest Updates</a>
+            <a href="#get-involved" class="mobile-link inline-block text-center px-5 py-2 rounded-full bg-bhutan-gold text-bhutan-maroon font-semibold">Get Involved</a>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <!-- Hero Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="high.jpg" alt="Bhutan Monastery and Himalayas" class="w-full h-full object-cover object-center scale-105 transform animate-pulse duration-[10000ms]">
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+
+        <!-- Himalayan Gold Pattern Accent Top/Bottom -->
+        <div class="absolute top-0 w-full h-2 bg-gradient-to-r from-bhutan-crimson via-bhutan-gold to-bhutan-forest z-20"></div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 max-w-5xl mx-auto px-6 text-center text-white my-auto py-12">
+            <!-- Royal Emblem/Icon Badge -->
+            <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-black/40 border border-bhutan-gold/40 backdrop-blur-md mb-6 animate-fade-in">
+                <i class="fa-solid fa-dharmachakra text-bhutan-gold animate-spin-slow"></i>
+                <span class="text-xs md:text-sm font-semibold tracking-widest text-bhutan-gold uppercase">Gross National Happiness in Action</span>
+            </div>
+
+            <h1 class="font-cinzel text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-6 leading-tight">
+                Preserving Heritage, <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-bhutan-gold via-yellow-200 to-bhutan-saffron">Empowering Bhutan's Future</span>
+            </h1>
+
+            <p class="max-w-3xl mx-auto text-base md:text-xl text-slate-200 font-light mb-10 leading-relaxed">
+                Guided by Their Majesties' vision, The Royal Projects champion sustainable development, youth empowerment, cultural preservation, and ecological harmony across the Last Shangri-La.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#initiatives" class="w-full sm:w-auto px-8 py-4 rounded-full bg-bhutan-gold text-bhutan-maroon font-bold text-sm tracking-wide uppercase hover:bg-yellow-400 transition-all shadow-lg hover:shadow-yellow-500/20 flex items-center justify-center space-x-2">
+                    <span>Explore Initiatives</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <a href="#impact" class="w-full sm:w-auto px-8 py-4 rounded-full border-2 border-white/80 text-white font-bold text-sm tracking-wide uppercase hover:bg-white/10 transition-all backdrop-blur-sm flex items-center justify-center space-x-2">
+                    <span>Our Impact</span>
+                    <i class="fa-solid fa-chart-line"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Down Indicator -->
+        <a href="#about" class="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-10 text-white/70 hover:text-bhutan-gold transition-colors animate-bounce">
+            <i class="fa-solid fa-chevron-down text-2xl"></i>
+        </a>
+    </section>
+
+    <!-- Vision / GNH Philosophy Section -->
+    <section id="about" class="py-24 px-6 md:px-12 bg-pattern relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Column Text -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="flex items-center space-x-3">
+                        <span class="h-0.5 w-10 bg-bhutan-crimson"></span>
+                        <span class="text-bhutan-crimson uppercase font-semibold text-xs tracking-widest">Royal Vision</span>
+                    </div>
+
+                    <h2 class="font-cinzel text-3xl md:text-5xl font-bold text-bhutan-maroon leading-tight">
+                        Guided by Gross National Happiness & Visionary Leadership
+                    </h2>
+
+                    <p class="text-slate-700 leading-relaxed text-lg">
+                        The Royal Projects of Bhutan serve as living embodiments of the nation’s core philosophy. Beyond material growth, our initiatives foster spiritual well-being, environmental resilience, vibrant culture, and equitable governance.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
+                        <div class="p-5 rounded-xl bg-white border border-bhutan-gold/20 shadow-sm flex items-start space-x-4">
+                            <div class="w-12 h-12 rounded-lg bg-bhutan-crimson/10 text-bhutan-crimson flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-leaf text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-bhutan-maroon mb-1">Ecological Guardianship</h3>
+                                <p class="text-sm text-slate-600">Pioneering carbon-negative initiatives and pristine wilderness preservation.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-5 rounded-xl bg-white border border-bhutan-gold/20 shadow-sm flex items-start space-x-4">
+                            <div class="w-12 h-12 rounded-lg bg-bhutan-gold/10 text-bhutan-maroon flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-graduation-cap text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-bhutan-maroon mb-1">Youth Empowerment</h3>
+                                <p class="text-sm text-slate-600">Building future-ready leaders equipped with wisdom, skill, and cultural pride.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column Showcase Card -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative z-10 rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
+                        <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=80" alt="Bhutanese Monk and Fortress" class="w-full h-[450px] object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-bhutan-maroon/90 via-transparent to-transparent flex flex-col justify-end p-8 text-white">
+                            <blockquote class="italic text-base mb-2 font-light">
+                                "Our national development is not merely economic growth, but the harmonious growth of humanity and nature."
+                            </blockquote>
+                            <p class="text-xs tracking-wider text-bhutan-gold font-semibold uppercase">— Royal Philosophy</p>
+                        </div>
+                    </div>
+                    <!-- Decorative Golden Frame Offset -->
+                    <div class="absolute -bottom-4 -right-4 w-full h-full border-2 border-bhutan-gold rounded-2xl -z-0"></div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Statistics Dashboard -->
+    <section id="impact" class="py-20 bg-bhutan-maroon text-white relative overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#D4AF37_1px,transparent_1px)] [background-size:16px_16px]"></div>
+
+        <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-bhutan-gold uppercase font-semibold text-xs tracking-widest block mb-2">Measurable Transformation</span>
+                <h2 class="font-cinzel text-3xl md:text-5xl font-bold">National Impact Dashboard</h2>
+                <div class="w-24 h-1 bg-bhutan-gold mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Stat 1 -->
+                <div class="p-8 rounded-2xl dark-glass-card border border-bhutan-gold/30 text-center transform hover:-translate-y-2 transition-all">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-bhutan-forest/40 border border-bhutan-gold/30 flex items-center justify-center text-bhutan-gold text-2xl">
+                        <i class="fa-solid fa-tree"></i>
+                    </div>
+                    <div class="font-cinzel text-4xl md:text-5xl font-bold text-bhutan-gold mb-2">
+                        <span class="stat-counter" data-target="-100">%</span>
+                    </div>
+                    <h3 class="font-semibold text-lg mb-1">Carbon Status</h3>
+                    <p class="text-xs text-slate-300">Net-Negative Carbon Footprint Maintained Nationally</p>
+                </div>
+
+                <!-- Stat 2 -->
+                <div class="p-8 rounded-2xl dark-glass-card border border-bhutan-gold/30 text-center transform hover:-translate-y-2 transition-all">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-bhutan-crimson/40 border border-bhutan-gold/30 flex items-center justify-center text-bhutan-gold text-2xl">
+                        <i class="fa-solid fa-users text-bhutan-gold"></i>
+                    </div>
+                    <div class="font-cinzel text-4xl md:text-5xl font-bold text-bhutan-gold mb-2">
+                        <span class="stat-counter" data-target="35000">0</span>+
+                    </div>
+                    <h3 class="font-semibold text-lg mb-1">Youth Empowered</h3>
+                    <p class="text-xs text-slate-300">De-suung Volunteers & Academy Scholars Trained</p>
+                </div>
+
+                <!-- Stat 3 -->
+                <div class="p-8 rounded-2xl dark-glass-card border border-bhutan-gold/30 text-center transform hover:-translate-y-2 transition-all">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-bhutan-saffron/40 border border-bhutan-gold/30 flex items-center justify-center text-bhutan-gold text-2xl">
+                        <i class="fa-solid fa-mountain-sun"></i>
+                    </div>
+                    <div class="font-cinzel text-4xl md:text-5xl font-bold text-bhutan-gold mb-2">
+                        <span class="stat-counter" data-target="72">%</span>
+                    </div>
+                    <h3 class="font-semibold text-lg mb-1">Forest Cover</h3>
+                    <p class="text-xs text-slate-300">Protected Constitutionally for Future Generations</p>
+                </div>
+
+                <!-- Stat 4 -->
+                <div class="p-8 rounded-2xl dark-glass-card border border-bhutan-gold/30 text-center transform hover:-translate-y-2 transition-all">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-bhutan-gold/30 border border-bhutan-gold/30 flex items-center justify-center text-bhutan-gold text-2xl">
+                        <i class="fa-solid fa-wheat-awn"></i>
+                    </div>
+                    <div class="font-cinzel text-4xl md:text-5xl font-bold text-bhutan-gold mb-2">
+                        <span class="stat-counter" data-target="100">%</span>
+                    </div>
+                    <h3 class="font-semibold text-lg mb-1">Organic Agriculture</h3>
+                    <p class="text-xs text-slate-300">Target for Total Sustainable Farming Transition</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Initiatives Explorer Section -->
+    <section id="initiatives" class="py-24 px-6 md:px-12 bg-slate-50">
+        <div class="max-w-7xl mx-auto">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-bhutan-crimson uppercase font-semibold text-xs tracking-widest block mb-2">Pillars of Progress</span>
+                <h2 class="font-cinzel text-3xl md:text-5xl font-bold text-bhutan-maroon">Key Royal Initiatives</h2>
+                <p class="text-slate-600 mt-4">Discover the core projects shaping Bhutan's social, cultural, and environmental landscape.</p>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12" id="filter-buttons">
+                <button class="filter-btn active px-6 py-2.5 rounded-full text-sm font-semibold transition-all bg-bhutan-maroon text-white shadow-md" data-filter="all">All Initiatives</button>
+                <button class="filter-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-slate-700 hover:bg-bhutan-gold/20 border border-slate-200" data-filter="education">Education</button>
+                <button class="filter-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-slate-700 hover:bg-bhutan-gold/20 border border-slate-200" data-filter="crafts">Crafts & Culture</button>
+                <button class="filter-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-slate-700 hover:bg-bhutan-gold/20 border border-slate-200" data-filter="agriculture">Agriculture</button>
+                <button class="filter-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-slate-700 hover:bg-bhutan-gold/20 border border-slate-200" data-filter="service">National Service</button>
+                <button class="filter-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-slate-700 hover:bg-bhutan-gold/20 border border-slate-200" data-filter="tourism">Eco-Tourism</button>
+            </div>
+
+            <!-- Initiatives Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
+
+                <!-- Card 1: The Royal Academy -->
+                <div class="project-card bg-white rounded-2xl overflow-hidden shadow-lg border border-slate-100 hover:shadow-2xl transition-all duration-300 flex flex-col" data-category="education">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="C:\Users\nirma\OneDrive\Desktop\royal project\image\academy.jpg" alt="Royal Academy Education" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                        <span class="absolute top-4 left-4 bg-bhutan-maroon/90 text-bhutan-gold text-xs font-semibold px-3 py-1 rounded-full backdrop-blur-sm">Education</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-cinzel text-xl font-bold text-bhutan-maroon mb-3">The Royal Academy</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-4">An institution of academic excellence nurturing global visionary leaders anchored in Bhutanese values and holistic growth.</p>
+                        </div>
+                        <button onclick="openModal('royal-academy')" class="text-bhutan-crimson font-semibold text-sm hover:text-bhutan-gold flex items-center space-x-2 mt-auto">
+                            <span>Learn More</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 2: Ogai / Bhutanese Crafts -->
+                <div class="project-card bg-white rounded-2xl overflow-hidden shadow-lg border border-slate-100 hover:shadow-2xl transition-all duration-300 flex flex-col" data-category="crafts">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="royal.jpg" alt="Traditional Bhutanese Weaving" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                        <span class="absolute top-4 left-4 bg-bhutan-saffron text-white text-xs font-semibold px-3 py-1 rounded-full backdrop-blur-sm">Culture & Crafts</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-cinzel text-xl font-bold text-bhutan-maroon mb-3">Royal Artisans & Crafts</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-4">Preserving Bhutan’s 13 traditional arts (Zorig Chusum) and elevating master artisans to international markets.</p>
+                        </div>
+                        <button onclick="openModal('crafts-initiative')" class="text-bhutan-crimson font-semibold text-sm hover:text-bhutan-gold flex items-center space-x-2 mt-auto">
+                            <span>Learn More</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 3: Sustainable Agriculture -->
+                <div class="project-card bg-white rounded-2xl overflow-hidden shadow-lg border border-slate-100 hover:shadow-2xl transition-all duration-300 flex flex-col" data-category="agriculture">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=800&q=80" alt="Organic Terraced Agriculture" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                        <span class="absolute top-4 left-4 bg-bhutan-forest text-white text-xs font-semibold px-3 py-1 rounded-full backdrop-blur-sm">Agriculture</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-cinzel text-xl font-bold text-bhutan-maroon mb-3">Sustainable Farming</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-4">Empowering rural farming communities through climate-resilient organic agriculture, seed conservation, and water security.</p>
+                        </div>
+                        <button onclick="openModal('agriculture-initiative')" class="text-bhutan-crimson font-semibold text-sm hover:text-bhutan-gold flex items-center space-x-2 mt-auto">
+                            <span>Learn More</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 4: De-suung National Service -->
+                <div class="project-card bg-white rounded-2xl overflow-hidden shadow-lg border border-slate-100 hover:shadow-2xl transition-all duration-300 flex flex-col" data-category="service">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="dessup.jpg.jpg" alt="National Volunteer Service" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                        <span class="absolute top-4 left-4 bg-bhutan-gold text-bhutan-maroon text-xs font-semibold px-3 py-1 rounded-full backdrop-blur-sm">Volunteer Corps</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-cinzel text-xl font-bold text-bhutan-maroon mb-3">De-suung National Service</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-4">Guardians of Peace: A volunteer corps driving major national infrastructure, water projects, and disaster response.</p>
+                        </div>
+                        <button onclick="openModal('desuung-initiative')" class="text-bhutan-crimson font-semibold text-sm hover:text-bhutan-gold flex items-center space-x-2 mt-auto">
+                            <span>Learn More</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 5: High Value Eco-Tourism -->
+                <div class="project-card bg-white rounded-2xl overflow-hidden shadow-lg border border-slate-100 hover:shadow-2xl transition-all duration-300 flex flex-col" data-category="tourism">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=800&q=80" alt="Eco Tourism Trail" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                        <span class="absolute top-4 left-4 bg-teal-700 text-white text-xs font-semibold px-3 py-1 rounded-full backdrop-blur-sm">Eco-Tourism</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-cinzel text-xl font-bold text-bhutan-maroon mb-3">High-Value Eco-Tourism</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-4">Promoting sustainable travel experiences through the Trans-Bhutan Trail and community-led heritage conservation.</p>
+                        </div>
+                        <button onclick="openModal('tourism-initiative')" class="text-bhutan-crimson font-semibold text-sm hover:text-bhutan-gold flex items-center space-x-2 mt-auto">
+                            <span>Learn More</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Bhutanese Cultural & Landscape Gallery -->
+    <section id="gallery" class="py-24 px-6 md:px-12 bg-bhutan-cream">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-bhutan-crimson uppercase font-semibold text-xs tracking-widest block mb-2">Visual Splendor</span>
+                <h2 class="font-cinzel text-3xl md:text-5xl font-bold text-bhutan-maroon">Landscapes & Heritage</h2>
+                <p class="text-slate-600 mt-4">Immerse in the timeless beauty of Bhutanese architecture, sacred landscapes, and living traditions.</p>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Image Item 1 -->
+                <div class="relative group overflow-hidden rounded-2xl shadow-lg cursor-pointer h-72" onclick="openGalleryLightbox('https://images.unsplash.com/photo-1578637387939-43c525550085?auto=format&fit=crop&w=1200&q=80', 'Paro Taktsang (Tiger\'s Nest Monastery)')">
+                    <img src="https://images.unsplash.com/photo-1578637387939-43c525550085?auto=format&fit=crop&w=800&q=80" alt="Tiger's Nest" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                        <h4 class="font-cinzel font-bold text-lg text-bhutan-gold">Paro Taktsang</h4>
+                        <p class="text-xs text-slate-200">Iconic Cliffside Buddhist Sacred Site</p>
+                    </div>
+                </div>
+
+                <!-- Image Item 2 -->
+                <div class="relative group overflow-hidden rounded-2xl shadow-lg cursor-pointer h-72" onclick="openGalleryLightbox('https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80', 'Punakha Dzong Fortress')">
+                    <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=80" alt="Punakha Dzong" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                        <h4 class="font-cinzel font-bold text-lg text-bhutan-gold">Punakha Dzong</h4>
+                        <p class="text-xs text-slate-200">Palace of Great Happiness</p>
+                    </div>
+                </div>
+
+                <!-- Image Item 3 -->
+                <div class="relative group overflow-hidden rounded-2xl shadow-lg cursor-pointer h-72" onclick="openGalleryLightbox('https://images.unsplash.com/photo-1606744888344-493238951221?auto=format&fit=crop&w=1200&q=80', 'Traditional Textiles and Weaving')">
+                    <img src="https://images.unsplash.com/photo-1606744888344-493238951221?auto=format&fit=crop&w=800&q=80" alt="Traditional Weaving" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                        <h4 class="font-cinzel font-bold text-lg text-bhutan-gold">Living Artisanship</h4>
+                        <p class="text-xs text-slate-200">Handwoven Bhutanese Silk Fabrics</p>
+                    </div>
+                </div>
+
+                <!-- Image Item 4 -->
+                <div class="relative group overflow-hidden rounded-2xl shadow-lg cursor-pointer h-72" onclick="openGalleryLightbox('https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80', 'Youth Scholars & Future Leaders')">
+                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80" alt="Students in Bhutan" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                        <h4 class="font-cinzel font-bold text-lg text-bhutan-gold">Education Initiatives</h4>
+                        <p class="text-xs text-slate-200">Inspiring Tomorrow's Leaders</p>
+                    </div>
+                </div>
+
+                <!-- Image Item 5 -->
+                <div class="relative group overflow-hidden rounded-2xl shadow-lg cursor-pointer h-72" onclick="openGalleryLightbox('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1200&q=80', 'Himalayan Agricultural Valleys')">
+                    <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=800&q=80" alt="Himalayan Valley" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                        <h4 class="font-cinzel font-bold text-lg text-bhutan-gold">Pristine Valleys</h4>
+                        <p class="text-xs text-slate-200">Sustainable Organic Terraces</p>
+                    </div>
+                </div>
+
+                <!-- Image Item 6 -->
+                <div class="relative group overflow-hidden rounded-2xl shadow-lg cursor-pointer h-72" onclick="openGalleryLightbox('https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=1200&q=80', 'De-suung Volunteers in Action')">
+                    <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=800&q=80" alt="Community Action" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                        <h4 class="font-cinzel font-bold text-lg text-bhutan-gold">De-suung Corps</h4>
+                        <p class="text-xs text-slate-200">Community & Infrastructure Resilience</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest News & Announcements -->
+    <section id="news" class="py-24 px-6 md:px-12 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
+                <div>
+                    <span class="text-bhutan-crimson uppercase font-semibold text-xs tracking-widest block mb-2">Updates</span>
+                    <h2 class="font-cinzel text-3xl md:text-5xl font-bold text-bhutan-maroon">News & Stories</h2>
+                </div>
+                <a href="#" class="mt-4 md:mt-0 text-bhutan-crimson font-semibold hover:text-bhutan-gold transition-colors flex items-center space-x-2">
+                    <span>View All Publications</span>
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                </a>
+            </div>
+
+            <!-- Articles Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- News Card 1 -->
+                <article class="bg-bhutan-cream/50 rounded-2xl overflow-hidden border border-bhutan-gold/20 flex flex-col hover:shadow-xl transition-shadow">
+                    <div class="p-6">
+                        <div class="text-xs text-bhutan-crimson font-semibold mb-2">October 2026</div>
+                        <h3 class="font-cinzel font-bold text-lg text-bhutan-maroon mb-3 hover:text-bhutan-gold transition-colors cursor-pointer">
+                            Trans-Bhutan Trail Expands Community Homestay Initiative
+                        </h3>
+                        <p class="text-slate-600 text-sm line-clamp-3 mb-6">
+                            The eco-tourism initiative celebrates a major milestone, directly supporting remote villages with sustainable livelihoods and cultural heritage preservation.
+                        </p>
+                    </div>
+                    <div class="px-6 pb-6 mt-auto flex items-center justify-between text-xs text-slate-500 border-t border-slate-200/60 pt-4">
+                        <span>Royal Tourism Council</span>
+                        <span>4 min read</span>
+                    </div>
+                </article>
+
+                <!-- News Card 2 -->
+                <article class="bg-bhutan-cream/50 rounded-2xl overflow-hidden border border-bhutan-gold/20 flex flex-col hover:shadow-xl transition-shadow">
+                    <div class="p-6">
+                        <div class="text-xs text-bhutan-crimson font-semibold mb-2">September 2026</div>
+                        <h3 class="font-cinzel font-bold text-lg text-bhutan-maroon mb-3 hover:text-bhutan-gold transition-colors cursor-pointer">
+                            De-suung Water Project Delivers Clean Water to Remote Gewogs
+                        </h3>
+                        <p class="text-slate-600 text-sm line-clamp-3 mb-6">
+                            Over 15,000 households now benefit from clean, solar-powered water infrastructure engineered by national service volunteers.
+                        </p>
+                    </div>
+                    <div class="px-6 pb-6 mt-auto flex items-center justify-between text-xs text-slate-500 border-t border-slate-200/60 pt-4">
+                        <span>National Service Directorate</span>
+                        <span>5 min read</span>
+                    </div>
+                </article>
+
+                <!-- News Card 3 -->
+                <article class="bg-bhutan-cream/50 rounded-2xl overflow-hidden border border-bhutan-gold/20 flex flex-col hover:shadow-xl transition-shadow">
+                    <div class="p-6">
+                        <div class="text-xs text-bhutan-crimson font-semibold mb-2">August 2026</div>
+                        <h3 class="font-cinzel font-bold text-lg text-bhutan-maroon mb-3 hover:text-bhutan-gold transition-colors cursor-pointer">
+                            Royal Artisan Guild Opens International Exhibition in Geneva
+                        </h3>
+                        <p class="text-slate-600 text-sm line-clamp-3 mb-6">
+                            Highlighting Bhutanese thangka paintings, woodcarving, and handwoven textiles on the global stage to support local master crafts people.
+                        </p>
+                    </div>
+                    <div class="px-6 pb-6 mt-auto flex items-center justify-between text-xs text-slate-500 border-t border-slate-200/60 pt-4">
+                        <span>Cultural Secretariat</span>
+                        <span>3 min read</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Get Involved / Contact Section -->
+    <section id="get-involved" class="py-24 px-6 md:px-12 bg-pattern relative">
+        <div class="max-w-5xl mx-auto glass-card rounded-3xl p-8 md:p-12 shadow-2xl border-2 border-bhutan-gold/30">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-bhutan-crimson uppercase font-semibold text-xs tracking-widest block mb-2">Join Our Journey</span>
+                <h2 class="font-cinzel text-3xl md:text-4xl font-bold text-bhutan-maroon">Partner with The Royal Projects</h2>
+                <p class="text-slate-600 mt-2 text-sm md:text-base">Whether through academic collaboration, eco-sponsorship, or cultural support, your partnership strengthens our mission.</p>
+            </div>
+
+            <form id="contact-form" onsubmit="handleFormSubmit(event)" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs font-bold text-bhutan-maroon uppercase mb-2">Full Name</label>
+                        <input type="text" required placeholder="Tashi Dorji" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-bhutan-gold bg-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-bhutan-maroon uppercase mb-2">Email Address</label>
+                        <input type="email" required placeholder="tashi@example.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-bhutan-gold bg-white">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs font-bold text-bhutan-maroon uppercase mb-2">Area of Interest</label>
+                        <select class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-bhutan-gold bg-white">
+                            <option>The Royal Academy Partnership</option>
+                            <option>Artisan & Craft Sponsorship</option>
+                            <option>Organic Agriculture Collaboration</option>
+                            <option>De-suung Program Support</option>
+                            <option>Eco-Tourism & Conservation</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-bhutan-maroon uppercase mb-2">Organization / Affiliation</label>
+                        <input type="text" placeholder="Institution or Company Name" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-bhutan-gold bg-white">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-bhutan-maroon uppercase mb-2">Message or Proposal</label>
+                    <textarea rows="4" required placeholder="Tell us how you would like to support or collaborate..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-bhutan-gold bg-white"></textarea>
+                </div>
+
+                <div class="text-center pt-4">
+                    <button type="submit" class="w-full md:w-auto px-10 py-4 rounded-full bg-bhutan-maroon text-bhutan-gold font-bold uppercase tracking-wider text-sm hover:bg-bhutan-crimson transition-all shadow-lg hover:shadow-xl">
+                        Submit Inquiries
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-bhutan-charcoal text-white pt-16 pb-12 px-6 md:px-12 border-t-4 border-bhutan-gold">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+            <!-- Col 1 -->
+            <div class="space-y-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 rounded-full border border-bhutan-gold flex items-center justify-center bg-bhutan-crimson text-bhutan-gold text-sm">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                    <span class="font-cinzel text-lg font-bold text-bhutan-gold">ROYAL PROJECTS</span>
+                </div>
+                <p class="text-slate-400 text-xs leading-relaxed">
+                    Dedicated to the well-being and prosperity of the Kingdom of Bhutan under the benevolent leadership of His Majesty the King.
+                </p>
+            </div>
+
+            <!-- Col 2 -->
+            <div>
+                <h4 class="font-cinzel font-semibold text-bhutan-gold mb-4 text-sm uppercase">Quick Links</h4>
+                <ul class="space-y-2 text-xs text-slate-300">
+                    <li><a href="#about" class="hover:text-bhutan-gold transition-colors">Royal Vision</a></li>
+                    <li><a href="#initiatives" class="hover:text-bhutan-gold transition-colors">Key Initiatives</a></li>
+                    <li><a href="#impact" class="hover:text-bhutan-gold transition-colors">Impact Dashboard</a></li>
+                    <li><a href="#gallery" class="hover:text-bhutan-gold transition-colors">Cultural Gallery</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 3 -->
+            <div>
+                <h4 class="font-cinzel font-semibold text-bhutan-gold mb-4 text-sm uppercase">Key Sectors</h4>
+                <ul class="space-y-2 text-xs text-slate-300">
+                    <li><a href="#initiatives" class="hover:text-bhutan-gold transition-colors">The Royal Academy</a></li>
+                    <li><a href="#initiatives" class="hover:text-bhutan-gold transition-colors">Zorig Chusum (Crafts)</a></li>
+                    <li><a href="#initiatives" class="hover:text-bhutan-gold transition-colors">De-suung Corps</a></li>
+                    <li><a href="#initiatives" class="hover:text-bhutan-gold transition-colors">Trans-Bhutan Trail</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 4 -->
+            <div>
+                <h4 class="font-cinzel font-semibold text-bhutan-gold mb-4 text-sm uppercase">Secretariat</h4>
+                <p class="text-xs text-slate-300 mb-2"><i class="fa-solid fa-location-dot text-bhutan-gold mr-2"></i> Thimphu, Kingdom of Bhutan</p>
+                <p class="text-xs text-slate-300 mb-2"><i class="fa-solid fa-envelope text-bhutan-gold mr-2"></i> info@royalprojects.gov.bt</p>
+                <div class="flex space-x-4 mt-4 text-slate-400">
+                    <a href="#" class="hover:text-bhutan-gold text-sm"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" class="hover:text-bhutan-gold text-sm"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" class="hover:text-bhutan-gold text-sm"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto border-t border-slate-800 pt-8 text-center text-xs text-slate-500">
+            <p>&copy; 2026 The Royal Projects of Bhutan. All Rights Reserved. Preserving Culture & Nature for Future Generations.</p>
+        </div>
+    </footer>
+
+    <!-- Project Details Modal -->
+    <div id="project-modal" class="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-8 relative shadow-2xl border-2 border-bhutan-gold transform scale-95 transition-transform duration-300" id="modal-content-container">
+            <button onclick="closeModal()" class="absolute top-6 right-6 text-slate-400 hover:text-bhutan-maroon text-2xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="modal-body">
+                <!-- Injected via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Gallery Lightbox Modal -->
+    <div id="gallery-modal" class="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300" onclick="closeGalleryLightbox()">
+        <div class="relative max-w-4xl w-full text-center">
+            <img id="lightbox-img" src="" alt="" class="max-h-[80vh] mx-auto rounded-xl shadow-2xl border border-bhutan-gold/40">
+            <p id="lightbox-caption" class="text-bhutan-gold font-cinzel text-lg mt-4 font-semibold"></p>
+            <p class="text-xs text-slate-400 mt-1">Click anywhere to close</p>
+        </div>
+    </div>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Initiative Descriptions Data for Modal
+        const initiativeDetails = {
+            'royal-academy': {
+                title: 'The Royal Academy',
+                category: 'Education & Leadership',
+                image: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80',
+                description: 'The Royal Academy is a premier institution founded under the visionary leadership of His Majesty the King. It aims to redefine education by seamlessly blending rigorous modern academic standards with deep-rooted traditional Bhutanese spiritual and cultural wisdom.',
+                highlights: ['Holistic GNH-aligned curriculum', 'State-of-the-art campus infrastructure', 'Global student & faculty exchange programs']
+            },
+            'crafts-initiative': {
+                title: 'Royal Crafts & Artisan Guild',
+                category: 'Cultural Preservation',
+                image: 'https://images.unsplash.com/photo-1606744888344-493238951221?auto=format&fit=crop&w=800&q=80',
+                description: 'Protecting and nurturing the Zorig Chusum—the Thirteen Traditional Arts and Crafts of Bhutan. This initiative ensures master artisans receive fair economic support while mentoring the next generation in traditional weaving, sculpture, painting, and woodwork.',
+                highlights: ['Economic empowerment for rural women weavers', 'Global exhibition platforms', 'Authenticity certification for genuine crafts']
+            },
+            'agriculture-initiative': {
+                title: 'Sustainable Agriculture & Water Security',
+                category: 'Ecological Farming',
+                image: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=800&q=80',
+                description: 'In line with Bhutan’s commitment to remain 100% organic, this project supports farming communities with climate-smart irrigation systems, organic pest management, and high-value indigenous seed conservation.',
+                highlights: ['Climate-resilient crop varieties', 'Solar-powered irrigation pumps', 'Direct farm-to-market trade channels']
+            },
+            'desuung-initiative': {
+                title: 'De-suung National Volunteer Service',
+                category: 'National Leadership & Service',
+                image: 'https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=800&q=80',
+                description: 'Translated as "Guardians of Peace", De-suung is a voluntary force empowering tens of thousands of Bhutanese youth to serve their nation in times of need, building essential infrastructure, providing medical relief, and protecting forest ecosystems.',
+                highlights: ['Over 35,000 active volunteers', 'National water supply infrastructure projects', 'Specialized disaster relief training']
+            },
+            'tourism-initiative': {
+                title: 'High-Value Eco-Tourism & Trans-Bhutan Trail',
+                category: 'Sustainable Tourism',
+                image: 'https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=800&q=80',
+                description: 'Bhutan’s low-volume, high-value tourism model directly funds free healthcare and education through the Sustainable Development Fee. The restoration of the ancient 403km Trans-Bhutan Trail connects visitors directly with local village communities.',
+                highlights: ['403km restored historic walking trail', 'Community-owned homestays', '100% offset carbon footprint for travelers']
+            }
+        };
+
+        // Modal Handlers
+        function openModal(key) {
+            const data = initiativeDetails[key];
+            if (!data) return;
+
+            const modalBody = document.getElementById('modal-body');
+            modalBody.innerHTML = `
+                <div class="relative h-48 rounded-xl overflow-hidden mb-6">
+                    <img src="${data.image}" class="w-full h-full object-cover">
+                    <span class="absolute top-3 left-3 bg-bhutan-maroon text-bhutan-gold text-xs font-bold px-3 py-1 rounded-full">${data.category}</span>
+                </div>
+                <h3 class="font-cinzel text-2xl font-bold text-bhutan-maroon mb-3">${data.title}</h3>
+                <p class="text-slate-600 text-sm leading-relaxed mb-6">${data.description}</p>
+                <h4 class="font-bold text-xs uppercase tracking-wider text-bhutan-crimson mb-3">Key Highlights</h4>
+                <ul class="space-y-2 mb-6">
+                    ${data.highlights.map(item => `<li class="flex items-center text-xs text-slate-700"><i class="fa-solid fa-circle-check text-bhutan-gold mr-2"></i> ${item}</li>`).join('')}
+                </ul>
+                <button onclick="closeModal()" class="w-full py-3 bg-bhutan-maroon text-white font-semibold rounded-xl text-xs uppercase tracking-wider hover:bg-bhutan-crimson transition-colors">Close Overview</button>
+            `;
+
+            const modal = document.getElementById('project-modal');
+            const container = document.getElementById('modal-content-container');
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            container.classList.remove('scale-95');
+            container.classList.add('scale-100');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('project-modal');
+            const container = document.getElementById('modal-content-container');
+            container.classList.remove('scale-100');
+            container.classList.add('scale-95');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+        }
+
+        // Lightbox Handlers
+        function openGalleryLightbox(imgUrl, caption) {
+            const modal = document.getElementById('gallery-modal');
+            const img = document.getElementById('lightbox-img');
+            const cap = document.getElementById('lightbox-caption');
+
+            img.src = imgUrl;
+            cap.innerText = caption;
+
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+        }
+
+        function closeGalleryLightbox() {
+            const modal = document.getElementById('gallery-modal');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+        }
+
+        // Initiative Filter Buttons
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-bhutan-maroon', 'text-white');
+                    b.classList.add('bg-white', 'text-slate-700');
+                });
+                btn.classList.add('active', 'bg-bhutan-maroon', 'text-white');
+                btn.classList.remove('bg-white', 'text-slate-700');
+
+                const filter = btn.getAttribute('data-filter');
+
+                projectCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+            });
+        });
+
+        // Contact Form Handling
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const modalBody = document.getElementById('modal-body');
+            modalBody.innerHTML = `
+                <div class="text-center py-8">
+                    <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <h3 class="font-cinzel text-2xl font-bold text-bhutan-maroon mb-2">Tashi Delek!</h3>
+                    <p class="text-slate-600 text-sm mb-6">Thank you for reaching out to The Royal Projects Secretariat. Your inquiry has been logged successfully, and our team will get back to you shortly.</p>
+                    <button onclick="closeModal()" class="px-8 py-3 bg-bhutan-gold text-bhutan-maroon font-bold rounded-full text-xs uppercase tracking-wider">Return to Website</button>
+                </div>
+            `;
+            const modal = document.getElementById('project-modal');
+            const container = document.getElementById('modal-content-container');
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            container.classList.remove('scale-95');
+            container.classList.add('scale-100');
+            e.target.reset();
+        }
+
+        // Animated Counters on Scroll
+        let countersTriggered = false;
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-counter');
+            const impactSection = document.getElementById('impact');
+            const rect = impactSection.getBoundingClientRect();
+
+            if (rect.top <= window.innerHeight && !countersTriggered) {
+                countersTriggered = true;
+                counters.forEach(counter => {
+                    const target = +counter.getAttribute('data-target');
+                    const duration = 2000;
+                    const stepTime = 30;
+                    const steps = duration / stepTime;
+                    const increment = target / steps;
+                    let current = 0;
+
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if ((increment > 0 && current >= target) || (increment < 0 && current <= target)) {
+                            counter.innerText = target;
+                            clearInterval(timer);
+                        } else {
+                            counter.innerText = Math.ceil(current);
+                        }
+                    }, stepTime);
+                });
+            }
+        }
+
+        window.addEventListener('scroll', animateCounters);
+        window.addEventListener('load', animateCounters);
+    </script>
+</body>
+</html>
